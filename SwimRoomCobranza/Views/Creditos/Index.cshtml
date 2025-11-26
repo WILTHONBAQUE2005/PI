@@ -1,0 +1,95 @@
+@model IEnumerable<SwimRoomCobranza.ViewModels.CreditoListItemViewModel>
+
+@{
+    ViewData["Title"] = "Créditos";
+    var estadoSel = ViewBag.EstadoSeleccionado as string ?? "Todos";
+    string? busqueda = ViewBag.Busqueda as string;
+}
+
+<h1 class="mb-4">Créditos</h1>
+
+<form method="get" class="row g-2 mb-3">
+    <div class="col-md-4">
+        <input name="search" value="@busqueda" class="form-control" placeholder="Buscar por cliente, cédula o pedido..." />
+    </div>
+    <div class="col-md-3">
+        <select name="estado" class="form-select">
+            <option value="Todos" selected="@("Todos" == estadoSel)">Todos los estados</option>
+            <option value="Activo" selected="@("Activo" == estadoSel)">Activo</option>
+            <option value="Diferido" selected="@("Diferido" == estadoSel)">Diferido</option>
+            <option value="Vencido" selected="@("Vencido" == estadoSel)">Vencido</option>
+            <option value="Cancelado" selected="@("Cancelado" == estadoSel)">Cancelado</option>
+        </select>
+    </div>
+    <div class="col-md-3 d-flex gap-2">
+        <button type="submit" class="btn btn-primary">
+            <i class="bi bi-search"></i> Filtrar
+        </button>
+        <a asp-action="Index" class="btn btn-outline-secondary">Limpiar</a>
+    </div>
+    <div class="col-md-2 text-end">
+        <a asp-action="Create" class="btn btn-success">
+            <i class="bi bi-plus-circle"></i> Nuevo crédito
+        </a>
+    </div>
+</form>
+
+<table class="table table-hover table-striped align-middle">
+    <thead class="table-light">
+        <tr>
+            <th>Pedido</th>
+            <th>Cliente</th>
+            <th class="text-center">Prendas</th>
+            <th class="text-center">Cuotas</th>
+            <th class="text-end">Total</th>
+            <th class="text-end">Saldo</th>
+            <th class="text-center">Estado</th>
+            <th class="text-center">Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+    @if (!Model.Any())
+    {
+        <tr>
+            <td colspan="8" class="text-center text-muted">
+                No hay créditos registrados con los filtros actuales.
+            </td>
+        </tr>
+    }
+    else
+    {
+        foreach (var item in Model)
+        {
+            var rowClass = item.Estado == "Vencido" ? "table-danger" :
+                           item.Estado == "Diferido" ? "table-warning" :
+                           string.Empty;
+
+            <tr class="@rowClass">
+                <td>@item.NumeroPedido</td>
+                <td>@item.Cliente</td>
+                <td class="text-center">@item.CantidadPrendas</td>
+                <td class="text-center">@item.NumeroCuotasPagadas / @item.NumeroCuotas</td>
+                <td class="text-end">@item.MontoTotal.ToString("C")</td>
+                <td class="text-end">@item.SaldoPendiente.ToString("C")</td>
+                <td class="text-center">@item.Estado</td>
+                <td class="text-center">
+                    <div class="btn-group btn-group-sm" role="group">
+                        <a asp-action="Details" asp-route-id="@item.CreditoId" class="btn btn-outline-primary">
+                            Detalle
+                        </a>
+                        <a asp-action="Edit" asp-route-id="@item.CreditoId" class="btn btn-outline-secondary">
+                            Editar
+                        </a>
+                        <a asp-action="Diferir" asp-route-id="@item.CreditoId" class="btn btn-outline-warning">
+                            Diferir
+                        </a>
+                        <a asp-action="Delete" asp-route-id="@item.CreditoId" class="btn btn-outline-danger">
+                            Eliminar
+                        </a>
+                    </div>
+                </td>
+            </tr>
+        }
+    }
+    </tbody>
+</table>

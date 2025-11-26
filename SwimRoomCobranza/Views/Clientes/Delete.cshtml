@@ -1,0 +1,16 @@
+@model SwimRoomCobranza.Models.Cliente
+
+@{
+    ViewData["Title"] = "Eliminar cliente";
+}
+
+<div class="container mt-4">
+    <h2>Eliminar cliente</h2>
+    <p>¿Seguro que deseas eliminar al cliente <strong>@Model.Nombres @Model.Apellidos</strong>?</p>
+
+    <form asp-action="Delete">
+        <input type="hidden" asp-for="Id" />
+        <button type="submit" class="btn btn-danger">Sí, eliminar</button>
+        <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+    </form>
+</div>

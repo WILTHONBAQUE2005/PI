@@ -1,0 +1,75 @@
+@model SwimRoomCobranza.Models.Credito
+@{
+    ViewData["Title"] = "Detalle de crédito";
+    Layout = "_Layout";
+}
+
+<h1>Detalle de crédito</h1>
+
+<div class="row mb-4">
+    <div class="col-md-6">
+        <h5>Datos del cliente</h5>
+        <p class="mb-1"><strong>Nombre:</strong> @Model.Cliente.Nombres @Model.Cliente.Apellidos</p>
+        <p class="mb-1"><strong>Correo:</strong> @Model.Cliente.Correo</p>
+        <p class="mb-1"><strong>Teléfono:</strong> @Model.Cliente.Telefono</p>
+    </div>
+    <div class="col-md-6">
+        <h5>Resumen del crédito</h5>
+        <p class="mb-1"><strong>Pedido:</strong> @Model.NumeroPedido</p>
+        <p class="mb-1"><strong>Fecha compra:</strong> @Model.FechaCredito.ToShortDateString()</p>
+        <p class="mb-1"><strong>Monto total:</strong> @Model.MontoTotal.ToString("C")</p>
+        <p class="mb-1"><strong>Saldo pendiente:</strong> @Model.SaldoPendiente.ToString("C")</p>
+        <p class="mb-1">
+            <strong>Estado:</strong>
+            @{
+                var estado = Model.Estado ?? "Activo";
+                var badgeClass = estado == "Vencido" ? "bg-danger"
+                    : estado == "Diferido" ? "bg-warning text-dark"
+                    : estado == "Cancelado" ? "bg-secondary"
+                    : "bg-success";
+            }
+            <span class="badge @badgeClass">@estado</span>
+        </p>
+    </div>
+</div>
+
+<h5>Cronograma de cuotas</h5>
+
+<table class="table table-sm table-bordered align-middle">
+    <thead class="table-light">
+        <tr>
+            <th>#</th>
+            <th>Fecha vencimiento</th>
+            <th>Monto</th>
+            <th>Estado</th>
+            <th>Fecha pago</th>
+        </tr>
+    </thead>
+    <tbody>
+    @foreach (var q in Model.Cuotas.OrderBy(q => q.NumeroCuota))
+    {
+        <tr>
+            <td>@q.NumeroCuota</td>
+            <td>@q.FechaVencimiento.ToShortDateString()</td>
+            <td>@q.Monto.ToString("C")</td>
+            <td>
+                @if (q.Pagada)
+                {
+                    <span class="badge bg-success">Pagada</span>
+                }
+                else if (q.FechaVencimiento < DateTime.Today)
+                {
+                    <span class="badge bg-danger">Vencida</span>
+                }
+                else
+                {
+                    <span class="badge bg-warning text-dark">Pendiente</span>
+                }
+            </td>
+            <td>@(q.FechaPago?.ToShortDateString() ?? "-")</td>
+        </tr>
+    }
+    </tbody>
+</table>
+
+<a asp-action="Index" class="btn btn-secondary">Volver al listado</a>

@@ -1,0 +1,32 @@
+@model SwimRoomCobranza.Models.Credito
+
+@{
+    ViewData["Title"] = "Eliminar crédito";
+}
+
+<h1 class="mb-4 text-danger">Eliminar crédito</h1>
+
+<div class="alert alert-danger">
+    <strong>¿Seguro que deseas eliminar este crédito?</strong>
+    Esto también eliminará todas las cuotas asociadas.
+</div>
+
+<dl class="row">
+    <dt class="col-sm-3">Cliente</dt>
+    <dd class="col-sm-9">@Model.Cliente.Nombres @Model.Cliente.Apellidos</dd>
+
+    <dt class="col-sm-3">Pedido</dt>
+    <dd class="col-sm-9">@Model.NumeroPedido</dd>
+
+    <dt class="col-sm-3">Monto total</dt>
+    <dd class="col-sm-9">@Model.MontoTotal.ToString("C")</dd>
+
+    <dt class="col-sm-3">Saldo pendiente</dt>
+    <dd class="col-sm-9">@Model.SaldoPendiente.ToString("C")</dd>
+</dl>
+
+<form asp-action="Delete" method="post">
+    <input type="hidden" asp-for="Id" />
+    <a asp-action="Index" class="btn btn-outline-secondary">Cancelar</a>
+    <button type="submit" class="btn btn-danger">Eliminar definitivamente</button>
+</form>

@@ -1,0 +1,82 @@
+@model IEnumerable<SwimRoomCobranza.Models.Cliente>
+
+@{
+    ViewData["Title"] = "Clientes";
+}
+
+<div class="container mt-4">
+    <h2 class="mb-3">Clientes</h2>
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success">
+            @TempData["SuccessMessage"]
+        </div>
+    }
+
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <form asp-action="Index" method="get" class="d-flex">
+            <input type="text"
+                   name="search"
+                   class="form-control me-2"
+                   placeholder="Buscar por nombre, apellido, correo o teléfono"
+                   value="@Context.Request.Query["search"]" />
+            <button type="submit" class="btn btn-primary">Buscar</button>
+        </form>
+
+        <a asp-action="Create" class="btn btn-success">
+            + Nuevo cliente
+        </a>
+    </div>
+
+    <table class="table table-striped table-hover">
+        <thead class="table-dark">
+            <tr>
+                <th>#</th>
+                <th>Nombre completo</th>
+                <th>Correo</th>
+                <th>Teléfono</th>
+                <th>Créditos activos</th>
+                <th>Monto vencido</th>
+                <th>Segmento de riesgo</th>
+                <th style="width: 180px;">Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+        @if (!Model.Any())
+        {
+            <tr>
+                <td colspan="8" class="text-center">No hay clientes registrados.</td>
+            </tr>
+        }
+        else
+        {
+            var i = 1;
+            foreach (var c in Model)
+            {
+                <tr>
+                    <td>@i</td>
+                    <td>@c.Nombres @c.Apellidos</td>
+                    <td>@c.Correo</td>
+                    <td>@c.Telefono</td>
+                    <td>@c.CreditosActivos</td>
+                    <td>@c.MontoTotalVencido.ToString("C")</td>
+                    <td>@c.SegmentoRiesgo</td>
+                    <td>
+                        <a asp-action="Details" asp-route-id="@c.Id" class="btn btn-sm btn-outline-secondary">
+                            Detalles
+                        </a>
+                        <a asp-action="Edit" asp-route-id="@c.Id" class="btn btn-sm btn-outline-primary">
+                            Editar
+                        </a>
+                        <a asp-action="Delete" asp-route-id="@c.Id" class="btn btn-sm btn-outline-danger">
+                            Eliminar
+                        </a>
+                    </td>
+                </tr>
+                i++;
+            }
+        }
+        </tbody>
+    </table>
+</div>

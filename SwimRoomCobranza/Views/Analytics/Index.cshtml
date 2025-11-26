@@ -1,0 +1,138 @@
+@model SwimRoomCobranza.ViewModels.AnalyticsViewModel
+
+@{
+    ViewData["Title"] = "Analítica de cartera";
+}
+
+<h1 class="mb-4">Analítica de cartera</h1>
+
+<div class="row g-3 mb-4">
+    <div class="col-md-3">
+        <div class="card shadow-sm h-100">
+            <div class="card-body">
+                <h6 class="card-subtitle mb-1 text-muted">Créditos activos</h6>
+                <h3 class="card-title">@Model.CreditosActivos</h3>
+                <small class="text-muted">De @Model.TotalCreditos créditos totales</small>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card shadow-sm h-100">
+            <div class="card-body">
+                <h6 class="card-subtitle mb-1 text-muted">Monto colocado</h6>
+                <h3 class="card-title">@Model.MontoTotalColocado.ToString("C")</h3>
+                <small class="text-muted">Créditos generados a clientes</small>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card shadow-sm h-100">
+            <div class="card-body">
+                <h6 class="card-subtitle mb-1 text-muted">Saldo pendiente</h6>
+                <h3 class="card-title">@Model.SaldoTotalPendiente.ToString("C")</h3>
+                <small class="text-muted">Por cobrar en la cartera actual</small>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card shadow-sm h-100">
+            <div class="card-body">
+                <h6 class="card-subtitle mb-1 text-muted">% Morosidad</h6>
+                <h3 class="card-title">@Model.PorcentajeMorosidad.ToString("N2") %</h3>
+                <small class="text-muted">Saldo pendiente / monto colocado</small>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-3">
+    <div class="col-md-7">
+        <div class="card shadow-sm mb-3">
+            <div class="card-header">Evolución mensual (colocación vs cobranza)</div>
+            <div class="card-body">
+                <table class="table table-sm table-striped mb-0">
+                    <thead>
+                        <tr>
+                            <th>Mes</th>
+                            <th class="text-end">Colocación</th>
+                            <th class="text-end">Cobranza</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @{
+                            var etiquetas = Model.ColocacionPorMes
+                                .Select(c => c.Etiqueta)
+                                .Union(Model.CobranzaPorMes.Select(c => c.Etiqueta))
+                                .Distinct()
+                                .OrderBy(e => e);
+
+                            foreach (var et in etiquetas)
+                            {
+                                var col = Model.ColocacionPorMes.FirstOrDefault(x => x.Etiqueta == et);
+                                var cob = Model.CobranzaPorMes.FirstOrDefault(x => x.Etiqueta == et);
+                                <tr>
+                                    <td>@et</td>
+                                    <td class="text-end">@((col?.Monto ?? 0m).ToString("C"))</td>
+                                    <td class="text-end">@((cob?.Monto ?? 0m).ToString("C"))</td>
+                                </tr>
+                            }
+                        }
+                    </tbody>
+                </table>
+                <small class="text-muted d-block mt-2">
+                    Puedes usar esta tabla para pasar datos a Excel o Power BI si lo necesitas.
+                </small>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-5">
+        <div class="card shadow-sm mb-3">
+            <div class="card-header">Top clientes por deuda</div>
+            <div class="card-body">
+                @if (!Model.TopDeudores.Any())
+                {
+                    <p class="text-muted mb-0">No hay datos suficientes para mostrar ranking.</p>
+                }
+                else
+                {
+                    <table class="table table-sm table-striped mb-0">
+                        <thead>
+                            <tr>
+                                <th>Cliente</th>
+                                <th class="text-end">Saldo pendiente</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                        @foreach (var t in Model.TopDeudores)
+                        {
+                            <tr>
+                                <td>@t.Cliente</td>
+                                <td class="text-end">@t.SaldoPendiente.ToString("C")</td>
+                            </tr>
+                        }
+                        </tbody>
+                    </table>
+                }
+            </div>
+        </div>
+
+        <div class="card shadow-sm">
+            <div class="card-header">Lectura rápida</div>
+            <div class="card-body">
+                <p class="mb-1">
+                    <strong>Cartera sana:</strong> cuando el porcentaje de morosidad se mantiene bajo
+                    (por ejemplo, menor al 10&nbsp;%).
+                </p>
+                <p class="mb-1">
+                    <strong>Crecimiento:</strong> compara la colocación mensual con la cobranza para
+                    ver si el negocio crece de forma saludable o está acumulando demasiado saldo.
+                </p>
+                <p class="mb-0">
+                    <strong>Gestión de riesgo:</strong> el ranking de top deudores ayuda a priorizar
+                    visitas, recordatorios y acuerdos de pago.
+                </p>
+            </div>
+        </div>
+    </div>
+</div>

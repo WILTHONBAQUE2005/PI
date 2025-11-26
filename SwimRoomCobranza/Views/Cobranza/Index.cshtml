@@ -1,0 +1,110 @@
+@{
+    ViewData["Title"] = "Gestión de cobranza";
+    Layout = "_Layout";
+
+    var proximas = ViewBag.CuotasProximas as List<SwimRoomCobranza.ViewModels.CobranzaItemViewModel> ?? new();
+    var vencidas = ViewBag.CuotasVencidas as List<SwimRoomCobranza.ViewModels.CobranzaItemViewModel> ?? new();
+}
+
+<h1 class="mb-3">Gestión de cobranza</h1>
+<p class="text-muted">
+    Revise las cuotas próximas a vencer y las vencidas para priorizar acciones de cobranza y envío de recordatorios.
+</p>
+
+<div class="row g-4">
+    <div class="col-lg-6">
+        <div class="card">
+            <div class="card-header bg-light">
+                Próximos vencimientos (7 días)
+            </div>
+            <div class="card-body">
+                @if (!proximas.Any())
+                {
+                    <p class="text-muted small">No hay cuotas próximas a vencer en los próximos días.</p>
+                }
+                else
+                {
+                    <table class="table table-sm align-middle">
+                        <thead>
+                            <tr>
+                                <th>Cliente</th>
+                                <th>Pedido</th>
+                                <th>Cuota</th>
+                                <th>Vence</th>
+                                <th>Monto</th>
+                                <th>Riesgo</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                        @foreach (var c in proximas)
+                        {
+                            <tr>
+                                <td>@c.ClienteNombre</td>
+                                <td>@c.NumeroPedido</td>
+                                <td>@c.NumeroCuota</td>
+                                <td>@c.FechaVencimiento.ToShortDateString()</td>
+                                <td>@c.Monto.ToString("C")</td>
+                                <td>@c.SegmentoRiesgo</td>
+                                <td class="text-end">
+                                    <button class="btn btn-sm btn-outline-primary" type="button">
+                                        Enviar recordatorio
+                                    </button>
+                                </td>
+                            </tr>
+                        }
+                        </tbody>
+                    </table>
+                }
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-6">
+        <div class="card">
+            <div class="card-header bg-light">
+                Cuotas vencidas
+            </div>
+            <div class="card-body">
+                @if (!vencidas.Any())
+                {
+                    <p class="text-muted small">No hay cuotas vencidas.</p>
+                }
+                else
+                {
+                    <table class="table table-sm align-middle">
+                        <thead>
+                            <tr>
+                                <th>Cliente</th>
+                                <th>Pedido</th>
+                                <th>Cuota</th>
+                                <th>Venció</th>
+                                <th>Monto</th>
+                                <th>Riesgo</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                        @foreach (var c in vencidas)
+                        {
+                            <tr>
+                                <td>@c.ClienteNombre</td>
+                                <td>@c.NumeroPedido</td>
+                                <td>@c.NumeroCuota</td>
+                                <td>@c.FechaVencimiento.ToShortDateString()</td>
+                                <td>@c.Monto.ToString("C")</td>
+                                <td>@c.SegmentoRiesgo</td>
+                                <td class="text-end">
+                                    <button class="btn btn-sm btn-outline-danger" type="button">
+                                        Registrar gestión
+                                    </button>
+                                </td>
+                            </tr>
+                        }
+                        </tbody>
+                    </table>
+                }
+            </div>
+        </div>
+    </div>
+</div>

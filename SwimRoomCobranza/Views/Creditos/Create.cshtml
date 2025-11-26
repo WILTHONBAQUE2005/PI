@@ -1,0 +1,83 @@
+@model SwimRoomCobranza.ViewModels.CrearCreditoViewModel
+@using SwimRoomCobranza.Models
+
+@{
+    ViewData["Title"] = "Nuevo crédito";
+    var clientes = ViewBag.Clientes as IEnumerable<Cliente>;
+}
+
+<h1 class="mb-4">Nuevo crédito</h1>
+
+<form asp-action="Create" method="post" class="card p-4 shadow-sm">
+    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+    <div class="row mb-3">
+        <div class="col-md-6">
+            <label asp-for="ClienteId" class="form-label"></label>
+            <select asp-for="ClienteId" class="form-select">
+                <option value="">Seleccione un cliente...</option>
+                @if (clientes != null)
+                {
+                    foreach (var c in clientes)
+                    {
+                        <option value="@c.Id">
+                            @c.Nombres @c.Apellidos (@c.Cedula)
+                        </option>
+                    }
+                }
+            </select>
+            <span asp-validation-for="ClienteId" class="text-danger"></span>
+        </div>
+        <div class="col-md-6">
+            <label asp-for="NumeroPedido" class="form-label"></label>
+            <input asp-for="NumeroPedido" class="form-control" />
+            <span asp-validation-for="NumeroPedido" class="text-danger"></span>
+        </div>
+    </div>
+
+    <div class="row mb-3">
+        <div class="col-md-4">
+            <label asp-for="FechaCredito" class="form-label"></label>
+            <input asp-for="FechaCredito" class="form-control" type="date" />
+            <span asp-validation-for="FechaCredito" class="text-danger"></span>
+        </div>
+        <div class="col-md-4">
+            <label asp-for="FechaPrimeraCuota" class="form-label"></label>
+            <input asp-for="FechaPrimeraCuota" class="form-control" type="date" />
+            <span asp-validation-for="FechaPrimeraCuota" class="text-danger"></span>
+        </div>
+        <div class="col-md-4">
+            <label asp-for="NumeroCuotas" class="form-label"></label>
+            <input asp-for="NumeroCuotas" class="form-control" />
+            <span asp-validation-for="NumeroCuotas" class="text-danger"></span>
+        </div>
+    </div>
+
+    <div class="row mb-3">
+        <div class="col-md-4">
+            <label asp-for="MontoTotal" class="form-label"></label>
+            <input asp-for="MontoTotal" class="form-control" />
+            <span asp-validation-for="MontoTotal" class="text-danger"></span>
+        </div>
+        <div class="col-md-4">
+            <label asp-for="CantidadPrendas" class="form-label"></label>
+            <input asp-for="CantidadPrendas" class="form-control" />
+            <span asp-validation-for="CantidadPrendas" class="text-danger"></span>
+        </div>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Observacion" class="form-label"></label>
+        <textarea asp-for="Observacion" class="form-control" rows="3"></textarea>
+        <span asp-validation-for="Observacion" class="text-danger"></span>
+    </div>
+
+    <div class="d-flex justify-content-between">
+        <a asp-action="Index" class="btn btn-outline-secondary">Volver</a>
+        <button type="submit" class="btn btn-success">Guardar crédito</button>
+    </div>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

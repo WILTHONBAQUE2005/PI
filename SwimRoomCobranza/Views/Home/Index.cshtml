@@ -1,0 +1,92 @@
+﻿@model SwimRoomCobranza.ViewModels.DashboardViewModel
+@{
+    ViewData["Title"] = "Dashboard de Cobranza y Diferimiento";
+    Layout = "_Layout";
+}
+
+<h1 class="mb-3">Dashboard de Cobranza y Diferimiento</h1>
+<p class="text-muted">
+    Visualice el estado de la cartera, diferimientos y clientes con riesgo de atraso.
+</p>
+
+<div class="row g-3 mb-4">
+    <div class="col-md-3">
+        <div class="card kpi-card">
+            <div class="card-body">
+                <div class="text-muted small">Clientes registrados</div>
+                <div class="fs-3 fw-bold">@Model.TotalClientes</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card kpi-card">
+            <div class="card-body">
+                <div class="text-muted small">Créditos activos</div>
+                <div class="fs-3 fw-bold">@Model.TotalCreditosActivos</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card kpi-card">
+            <div class="card-body">
+                <div class="text-muted small">Cartera total</div>
+                <div class="fs-4 fw-bold">@Model.MontoTotalCartera.ToString("C")</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card kpi-card">
+            <div class="card-body">
+                <div class="text-muted small">Monto vencido</div>
+                <div class="fs-4 fw-bold text-danger">@Model.MontoTotalVencido.ToString("C")</div>
+                <div class="small text-muted">Morosidad: @Model.PorcentajeMorosidad.ToString("0.0") %</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4">
+    <div class="col-lg-6">
+        <div class="card h-100">
+            <div class="card-header">
+                Segmentación de riesgo (IA / analítica)
+            </div>
+            <div class="card-body">
+                <p class="small text-muted">
+                    Este panel mostrará la distribución de clientes según riesgo de mora,
+                    calculado por el modelo de Inteligencia Artificial (a integrar en PI 2).
+                </p>
+                <ul class="list-group">
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                        Riesgo bajo
+                        <span class="badge rounded-pill badge-riesgo-bajo">@Model.ClientesRiesgoBajo</span>
+                    </li>
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                        Riesgo medio
+                        <span class="badge rounded-pill badge-riesgo-medio">@Model.ClientesRiesgoMedio</span>
+                    </li>
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                        Riesgo alto
+                        <span class="badge rounded-pill badge-riesgo-alto">@Model.ClientesRiesgoAlto</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-6">
+        <div class="card h-100">
+            <div class="card-header">
+                Próximos vencimientos y cuotas vencidas
+            </div>
+            <div class="card-body">
+                <p class="small text-muted">
+                    Desde aquí el personal puede priorizar la gestión de cobranza y el envío de recordatorios.
+                </p>
+                <a asp-controller="Cobranza" asp-action="Index" class="btn btn-outline-primary">
+                    Ir al módulo de cobranza
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
